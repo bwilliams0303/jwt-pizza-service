@@ -1,0 +1,20 @@
+{
+  "name": "jwt-pizza-rag-trial",
+  "description": "RAG incident-diagnosis research project. Self-contained: nothing in the service depends on it.",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "diagnose": "node cli.js",
+    "eval": "node eval/run.js",
+    "test": "jest"
+  },
+  "jest": {
+    "testMatch": [
+      "**/test/**/*.ragtest.js"
+    ]
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "jest": "^29.7.0"
+  }
+}

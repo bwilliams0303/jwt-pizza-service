@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="200" viewBox="0 0 760 200" role="img" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Knowing what broke is not knowing how to fix it</title>
+<desc>Range bars. Models found the root-cause service in 91.4 to 99.7 percent of incidents but produced a valid recovery plan in only 36.8 to 60.3 percent.</desc>
+<rect x="0.5" y="0.5" width="759" height="199" rx="8" fill="#fcfcfb" stroke="#e1e0d9"/>
+<text x="24.0" y="32.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="600">Knowing what broke is not knowing how to fix it</text>
+<text x="24.0" y="51.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Range across the strongest RAG-based models on 302 audited Kubernetes incidents (R2Act, preprint)</text>
+<line x1="260.0" y1="72" x2="260.0" y2="166" stroke="#c3c2b7" stroke-width="1"/>
+<text x="260.0" y="182.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0%</text>
+<line x1="350.0" y1="72" x2="350.0" y2="166" stroke="#e1e0d9" stroke-width="1"/>
+<text x="350.0" y="182.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">25%</text>
+<line x1="440.0" y1="72" x2="440.0" y2="166" stroke="#e1e0d9" stroke-width="1"/>
+<text x="440.0" y="182.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">50%</text>
+<line x1="530.0" y1="72" x2="530.0" y2="166" stroke="#e1e0d9" stroke-width="1"/>
+<text x="530.0" y="182.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">75%</text>
+<line x1="620.0" y1="72" x2="620.0" y2="166" stroke="#e1e0d9" stroke-width="1"/>
+<text x="620.0" y="182.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">100%</text>
+<text x="24.0" y="104.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="500">Found the root-cause service</text>
+<rect x="589.0" y="93.0" width="29.9" height="14" rx="4" fill="#2a78d6"/>
+<text x="628.9" y="104.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">91.4% to 99.7%</text>
+<text x="24.0" y="148.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="500">Produced a valid recovery plan</text>
+<rect x="392.5" y="137.0" width="84.6" height="14" rx="4" fill="#2a78d6"/>
+<text x="487.1" y="148.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="600">36.8% to 60.3%</text>
+</svg>
