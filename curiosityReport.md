@@ -61,7 +61,7 @@ These two tables are condensed from my research report, with one result per row.
 
 ## What the research taught me
 
-![Dumbbell chart of five studies comparing results without and with retrieval](figures/fig1-what-retrieval-added.svg)
+![Dumbbell chart of five studies comparing results without and with retrieval](rag/figures/fig1-what-retrieval-added.svg)
 
 - **Retrieval carries the result when the model lacks the knowledge.** Microsoft's RCACopilot went from 0.026 to 0.766 at predicting an incident's root-cause category once similar past incidents were retrieved ([RCACopilot](https://ar5iv.labs.arxiv.org/html/2305.15778)). The gains are not automatic: for unit tests, retrieval raised coverage about 6.5% without improving correctness ([Shin et al.](https://arxiv.org/html/2409.12682v2)).
 - **Precision matters more than volume.** A near-miss document misleads the model, and plain keyword search (BM25) is a robust default ([Ke et al. 2026](https://consensus.app/papers/details/w:f8b264ab-27bb-444b-bea2-c7590911d168/?utm_source=claude_desktop)).
@@ -69,7 +69,7 @@ These two tables are condensed from my research report, with one result per row.
 - **Whatever the system reads is an attack surface.** Five malicious texts in a database of millions achieved a 90% attack success rate ([PoisonedRAG](https://arxiv.org/abs/2402.07867)).
 - **A RAG system is software that has to be tested,** with search and generation checked separately and together ([Barnett et al. 2024](https://arxiv.org/html/2401.05856v1)).
 
-![Range bars showing models found the root cause far more often than they produced a valid recovery plan](figures/fig2-diagnosis-outruns-action.svg)
+![Range bars showing models found the root cause far more often than they produced a valid recovery plan](rag/figures/fig2-diagnosis-outruns-action.svg)
 
 Putting it together, RAG succeeds where two things already exist: **a history with outcomes attached** (a resolved incident, a landed fix) and **a deterministic check** (a compiler, a scanner, a test runner). That is why the evidence clusters at large companies with years of history.
 
@@ -79,11 +79,11 @@ Putting it together, RAG succeeds where two things already exist: **a history wi
 
 My project had plenty of checks (Jest, Playwright, ESLint, k6, CI) and almost no history: 29 CI runs with 4 failures, and no incident reports. The code is also small enough to fit in one prompt, so I chose incident diagnosis, which works on logs the service already produces.
 
-I built it with Claude Code as a pair programmer. Everything lives in this self-contained `rag/` folder: the service's own code, tests, and deployment do not depend on it. The technical details and commands are in the [README](README.md).
+I built it with Claude Code as a pair programmer. Everything lives in the self-contained [`rag/`](rag/) folder: the service's own code, tests, and deployment do not depend on it. The technical details and commands are in the [README](rag/README.md).
 
 ### What I built
 
-![Flow diagram of the five steps from log events to a checked diagnosis](figures/fig3-pipeline.svg)
+![Flow diagram of the five steps from log events to a checked diagnosis](rag/figures/fig3-pipeline.svg)
 
 The tool summarizes a window of logs, searches past incident reports by keyword, builds a prompt that treats the logs as untrusted data, asks Claude once with no tools, and checks that every incident and log line the answer cites really exists. It is read-only: it advises a person and changes nothing.
 
@@ -97,7 +97,7 @@ Each answer was scored on naming the right cause and on stating the recorded fix
 
 ### Results
 
-![Grouped bars showing right-cause and fix-fact scores for each of the four arms](figures/fig4-results-by-arm.svg)
+![Grouped bars showing right-cause and fix-fact scores for each of the four arms](rag/figures/fig4-results-by-arm.svg)
 
 | What went in the prompt | Named the right cause | Stated the recorded fix | Prompt tokens |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Breaking the service on purpose turned up behavior I did not know about. A datab
 
 ## Key sources
 
-The full list, with evidence grades, is in my research report, [RAG applications in DevOps and QA](research/RAG%20applications%20in%20DevOps%20and%20QA.md). 
+The full list, with evidence grades, is in my research report, [RAG applications in DevOps and QA](rag/research/RAG%20applications%20in%20DevOps%20and%20QA.md). 
 
 - Lewis et al. 2020, the original RAG paper: [arXiv 2005.11401](https://arxiv.org/abs/2005.11401)
 - RCACopilot, Microsoft, incident root cause: [full text](https://ar5iv.labs.arxiv.org/html/2305.15778)
@@ -147,5 +147,5 @@ The full list, with evidence grades, is in my research report, [RAG applications
 
 ## AI Usage Disclosure
 - Assistance in creation of graphs, tables, and infographics.
-- Assistance in the retrieval of research reports and the inital draft of [RAG applications in DevOps and QA](research/RAG%20applications%20in%20DevOps%20and%20QA.md) which is the crux of this whole expirament.
+- Assistance in the retrieval of research reports and the inital draft of [RAG applications in DevOps and QA](rag/research/RAG%20applications%20in%20DevOps%20and%20QA.md) which is the crux of this whole expirament.
 

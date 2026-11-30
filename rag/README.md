@@ -6,7 +6,7 @@ It is read-only. It diagnoses and suggests next steps for a person; it changes n
 
 This folder is a self-contained research project. Nothing in `src/` uses it, it is not part of the deployed container (CI copies only `src/` into the image), and it has its own `package.json`, dependencies, and tests. The service's `npm test`, coverage, and dependencies are unaffected by it.
 
-The write-up is [curiosityReport.md](curiosityReport.md), and the research behind it is [research/RAG applications in DevOps and QA.md](research/RAG%20applications%20in%20DevOps%20and%20QA.md).
+The write-up is [curiosityReport.md](../curiosityReport.md) in the repository root, and the research behind it is [research/RAG applications in DevOps and QA.md](research/RAG%20applications%20in%20DevOps%20and%20QA.md).
 
 ## How a diagnosis runs
 
