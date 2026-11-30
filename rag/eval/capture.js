@@ -11,6 +11,9 @@ const { eventsFromStreams } = require('../lib/events.js');
 
 loadEnv();
 const config = require('../../src/config.js');
+// The service's logger posts to config.logging.endpointUrl. Recording needs no Grafana account: when that
+// setting is absent, give it a placeholder so the logger still "sends" and the interception below can record it.
+config.logging.endpointUrl ??= 'http://logs.invalid/push';
 
 const REPO_ROOT = path.join(__dirname, '..', '..');
 const FACTORY_ID = 'SIMULATED';
