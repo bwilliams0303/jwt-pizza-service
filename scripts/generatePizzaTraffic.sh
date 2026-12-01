@@ -5,11 +5,17 @@
 
 # Check if host is provided as a command line argument
 if [ -z "$1" ]; then
-  echo "Usage: $0 <host>"
+  echo "Usage: $0 <host> [--no-hungry-diner]"
   echo "Example: $0 http://localhost:3000"
+  echo "  --no-hungry-diner  skip the oversized orders that fail at the factory on purpose,"
+  echo "                     so any factory failure during a chaos test is a real one"
   exit 1
 fi
 host=$1
+hungryDiner=true
+if [ "$2" == "--no-hungry-diner" ]; then
+  hungryDiner=false
+fi
 
 # Stop every background loop when the script exits (CTRL-C)
 cleanup() {
@@ -74,14 +80,16 @@ while true; do
 done &
 
 # Hungry diner orders too many pizzas every five minutes so the factory fails
-while true; do
-  token=$(login d@jwt.com diner)
-  echo "Login hungry diner... $([ "$token" != "null" ] && echo true || echo false)"
-  echo "Bought too many pizzas... $(order "$token" 22)"
-  sleep 5
-  logout "$token"
-  echo "Logging out hungry diner..."
-  sleep 295
-done &
+if [ "$hungryDiner" == true ]; then
+  while true; do
+    token=$(login d@jwt.com diner)
+    echo "Login hungry diner... $([ "$token" != "null" ] && echo true || echo false)"
+    echo "Bought too many pizzas... $(order "$token" 22)"
+    sleep 5
+    logout "$token"
+    echo "Logging out hungry diner..."
+    sleep 295
+  done &
+fi
 
 wait

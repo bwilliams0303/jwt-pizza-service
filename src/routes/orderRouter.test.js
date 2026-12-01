@@ -86,6 +86,29 @@ test('get orders requires auth', async () => {
   expect(ordersRes.status).toBe(401);
 });
 
+test('diner cannot turn on chaos', async () => {
+  const chaosRes = await request(app).put('/api/order/chaos/true').set('Authorization', `Bearer ${dinerAuthToken}`);
+  expect(chaosRes.status).toBe(200);
+  expect(chaosRes.body).toEqual({ chaos: false });
+});
+
+test('admin chaos fails orders until it is turned off', async () => {
+  const order = { franchiseId: 1, storeId: 1, items: [{ menuId: menuItem.id, description: menuItem.title, price: menuItem.price }] };
+  mockFactory({ ok: true, json: async () => ({ reportUrl: 'http://report', jwt: 'factory.jwt.token' }) });
+  jest.spyOn(Math, 'random').mockReturnValue(0);
+
+  const onRes = await request(app).put('/api/order/chaos/true').set('Authorization', `Bearer ${adminAuthToken}`);
+  expect(onRes.body).toEqual({ chaos: true });
+  const failedRes = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`).send(order);
+  expect(failedRes.status).toBe(500);
+  expect(failedRes.body.message).toBe('Chaos monkey');
+
+  const offRes = await request(app).put('/api/order/chaos/false').set('Authorization', `Bearer ${adminAuthToken}`);
+  expect(offRes.body).toEqual({ chaos: false });
+  const orderRes = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`).send(order);
+  expect(orderRes.status).toBe(200);
+});
+
 function randomName() {
   return Math.random().toString(36).substring(2, 12);
 }
