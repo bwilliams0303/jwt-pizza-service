@@ -110,7 +110,7 @@ orderRouter.post(
   '/',
   authRouter.authenticateToken,
   asyncHandler(async (req, res) => {
-    const orderReq = req.body;
+    const orderReq = { ...req.body, items: await priceItemsFromMenu(req.body.items) };
     const order = await DB.addDinerOrder(req.user, orderReq);
     const factoryReq = { diner: { id: req.user.id, name: req.user.name, email: req.user.email }, order };
     const factoryStart = Date.now();
@@ -129,5 +129,20 @@ orderRouter.post(
     }
   })
 );
+
+// Never trust the client's price or description: take both from the menu for each ordered item.
+async function priceItemsFromMenu(items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    throw new StatusCodeError('an order needs at least one item', 400);
+  }
+  const menu = await DB.getMenu();
+  return items.map((item) => {
+    const menuItem = menu.find((m) => m.id === item.menuId);
+    if (!menuItem) {
+      throw new StatusCodeError(`unknown menu item ${item.menuId}`, 400);
+    }
+    return { menuId: menuItem.id, description: menuItem.title, price: menuItem.price };
+  });
+}
 
 module.exports = orderRouter;
