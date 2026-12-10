@@ -8,6 +8,8 @@ const metrics = require('./metrics.js');
 const logger = require('./logger.js');
 
 const app = express();
+// Requests arrive through the AWS load balancer; trust its X-Forwarded-For so req.ip is the real client.
+app.set('trust proxy', 1);
 app.use(metrics.requestTracker);
 app.use(express.json());
 app.use(logger.httpLogger);
