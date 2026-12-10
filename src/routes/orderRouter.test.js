@@ -74,6 +74,27 @@ test('create order fails when factory fails', async () => {
   expect(orderRes.body.message).toBe('Failed to fulfill order at factory');
 });
 
+test('order uses menu prices, not the prices the client sends', async () => {
+  mockFactory({ ok: true, json: async () => ({ reportUrl: 'http://report', jwt: 'factory.jwt.token' }) });
+
+  const order = { franchiseId: 1, storeId: 1, items: [{ menuId: menuItem.id, description: 'free pizza', price: -1000 }] };
+  const orderRes = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`).send(order);
+  expect(orderRes.status).toBe(200);
+  expect(orderRes.body.order.items).toEqual([{ menuId: menuItem.id, description: menuItem.title, price: menuItem.price }]);
+});
+
+test('order with an unknown menu item is rejected', async () => {
+  const order = { franchiseId: 1, storeId: 1, items: [{ menuId: -1, description: 'Veggie', price: 0.0038 }] };
+  const orderRes = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`).send(order);
+  expect(orderRes.status).toBe(400);
+  expect(orderRes.body.message).toBe('unknown menu item -1');
+});
+
+test('order with no items is rejected', async () => {
+  const orderRes = await request(app).post('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`).send({ franchiseId: 1, storeId: 1, items: [] });
+  expect(orderRes.status).toBe(400);
+});
+
 test('get orders', async () => {
   const ordersRes = await request(app).get('/api/order').set('Authorization', `Bearer ${dinerAuthToken}`);
   expect(ordersRes.status).toBe(200);

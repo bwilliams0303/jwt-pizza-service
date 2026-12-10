@@ -102,6 +102,17 @@ test('franchisee can delete a store', async () => {
   expect(deleteRes.body.message).toBe('store deleted');
 });
 
+test('delete franchise requires auth', async () => {
+  const deleteRes = await request(app).delete(`/api/franchise/${franchise.id}`);
+  expect(deleteRes.status).toBe(401);
+});
+
+test('diner cannot delete a franchise', async () => {
+  const deleteRes = await request(app).delete(`/api/franchise/${franchise.id}`).set('Authorization', `Bearer ${dinerAuthToken}`);
+  expect(deleteRes.status).toBe(403);
+  expect(deleteRes.body.message).toBe('unable to delete a franchise');
+});
+
 test('delete franchise', async () => {
   const deleteRes = await request(app).delete(`/api/franchise/${franchise.id}`).set('Authorization', `Bearer ${adminAuthToken}`);
   expect(deleteRes.status).toBe(200);

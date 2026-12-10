@@ -4,6 +4,7 @@ const config = require('../config.js');
 const { asyncHandler } = require('../endpointHelper.js');
 const { DB, Role } = require('../database/database.js');
 const metrics = require('../metrics.js');
+const { loginLimiter } = require('../loginLimiter.js');
 
 const authRouter = express.Router();
 
@@ -74,6 +75,7 @@ authRouter.post(
 authRouter.put(
   '/',
   metrics.authTracker,
+  loginLimiter,
   asyncHandler(async (req, res) => {
     const { email, password } = req.body;
     const user = await DB.getUser(email, password);

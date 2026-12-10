@@ -52,6 +52,20 @@ test('admin can update another user', async () => {
   expect(updateRes.body.user.id).toBe(testUserId);
 });
 
+test('SQL in a user update is stored as text and cannot change another user', async () => {
+  const service = request(app);
+  const [victim] = await registerUser(service);
+  const [attacker, attackerToken] = await registerUser(service);
+  const injectedName = `x', password='not-a-real-hash' WHERE id=${victim.id} -- `;
+
+  const updateRes = await service.put(`/api/user/${attacker.id}`).set('Authorization', `Bearer ${attackerToken}`).send({ name: injectedName, email: attacker.email });
+  expect(updateRes.status).toBe(200);
+  expect(updateRes.body.user.name).toBe(injectedName);
+
+  const victimLoginRes = await service.put('/api/auth').send({ email: victim.email, password: victim.password });
+  expect(victimLoginRes.status).toBe(200);
+});
+
 test('delete user unauthorized', async () => {
   const deleteRes = await request(app).delete(`/api/user/${testUserId}`);
   expect(deleteRes.status).toBe(401);
