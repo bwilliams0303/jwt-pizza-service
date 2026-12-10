@@ -19,6 +19,20 @@ test('docs', async () => {
   expect(res.status).toBe(200);
   expect(res.body.version).toBe(version.version);
   expect(res.body.endpoints.length).toBeGreaterThan(0);
+  expect(res.body.config).toBeUndefined();
+});
+
+test('error responses do not include a stack trace', async () => {
+  const res = await request(app).put('/api/auth').set('Content-Type', 'application/json').send('{ not json');
+  expect(res.status).toBe(400);
+  expect(res.body.stack).toBeUndefined();
+});
+
+test('unexpected errors return a generic message', async () => {
+  jest.spyOn(DB, 'getMenu').mockRejectedValueOnce(new Error('connect ECONNREFUSED 10.0.0.5:3306'));
+  const res = await request(app).get('/api/order/menu');
+  expect(res.status).toBe(500);
+  expect(res.body).toEqual({ message: 'internal server error' });
 });
 
 test('unknown endpoint', async () => {
